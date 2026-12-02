@@ -47,7 +47,7 @@
 		"beapi/blockparty-icons": "1.0.8",
 		"beapi/blockparty-key-figure": "^1.0",
 		"beapi/blockparty-tabs": "^1.0",
-		"beapi/mega-menu-block": "^1.0.3",
+		"beapi/mega-menu-block": "^1.3.0",
 		"themeone/wp-grid-builder": "^2.1",
 		"wp-plugin/advanced-custom-fields": "6.8.8",
 		"wp-plugin/safe-svg": "2.4.0",
