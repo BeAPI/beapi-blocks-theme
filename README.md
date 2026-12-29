@@ -38,21 +38,19 @@ yarn build
 |_ src
     |_ js
         |_ common # Fichiers editor.js, index.js ...
-        |_ template # Fichier nommés selon la class du body (home.js, blog.js, single.js, single-post.js, ...)
         |_ wp-block # Fichiers nommés selon la class du block sans wp-block- (ex: button.js, beapi-icon.js...)
         |_ wp-pattern # Fichiers nommés selon la class du pattern sans wp-pattern-
     |_ scss
         |_ common # Fichiers editor.scss, style.scss ...
-        |_ template # Fichier nommés selon la class du body (home.scss, blog.scss)
         |_ wp-block # Fichiers nommés selon la class du block sans wp-block- (ex: button.scss, beapi-icon.scss...)
         |_ wp-pattern # Fichiers nommés selon la class du pattern sans wp-pattern-
 ```
 
 ### Chargement des assets
 
-Le chargment des fichiers présents dans les dossiers `common/` doit être déclaré explicitement dans le fichier `Assets.php`. Le chargement des assets est automatique pour les fichiers présents dans les dossier `template/`, `wp-block/` et `wp-pattern/`.
+Le chargment des fichiers présents dans les dossiers `common/` doit être déclaré explicitement dans le fichier `Assets.php`. Le chargement des assets est automatique pour les fichiers présents dans les dossiers `wp-block/` et `wp-pattern/`.
 
-Les assests des dossiers `wp-block/` sont ajoutés aux metadatas des blocs. Pour les dossiers `template/` et `wp-pattern/`, les assets sont chargés en fonction des classes présentes sur les blocks et sur les classes présentes à l'appel de la fonction php `get_body_class()`. Point de vigilance, la fonction `get_body_class()` est appellée au moment du hook `wp_enqueue_scripts`, des classes customs peuvent potentiellement être absentes.
+Les assets du dossier `wp-block/` sont ajoutés aux metadatas des blocs. Pour le dossier `wp-pattern/`, les assets sont chargés en fonction des classes présentes sur les blocs.
 
 Pour l'éditeur, la totalité des assets est chargée sans détection.
 
@@ -61,7 +59,6 @@ Pour l'éditeur, la totalité des assets est chargée sans détection.
 - `wp-block/beapi-icon.scss` sera chargé si un bloc beapi icon est présent dans la page.
 - `wp-block/columns.scss` sera chargé si un bloc columns est présent dans la page.
 - `wp-pattern/card.scss` sera chargé si un bloc ayant la class `wp-pattern-card` est présent dans la page.
-- `wp-template/home.scss` sera chargé si la balise `body` possède la class `home`
 
 ### Exposition des ressources JS communes
 
@@ -78,7 +75,7 @@ import extend from './extend';
 window.beapi = window.beapi || {};
 
 // ----
-// Expose classes and libraries for partial assets (wp-block, wp-pattern, template)
+// Expose classes and libraries for partial assets (wp-block, wp-pattern)
 // ----
 extend(window.beapi, {
 	classes: {

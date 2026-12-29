@@ -68,7 +68,6 @@ class Assets implements Service {
 		add_filter( 'stylesheet_uri', [ $this, 'stylesheet_uri' ] );
 		add_filter( 'block_type_metadata', [ $this, 'add_block_assets_to_metadata' ], 1000, 1 );
 		add_filter( 'render_block', [ $this, 'enqueue_pattern_assets' ], 1000, 2 );
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_template_assets' ], 1000, 1 );
 	}
 
 	/**
@@ -246,7 +245,7 @@ class Assets implements Service {
 
 	/**
 	 * Fill partials assets array with the css and js files contained in
-	 * the dist/wp-block, dist/wp-pattern and dist/template folders.
+	 * the dist/wp-block and dist/wp-pattern folders.
 	 *
 	 * @return void
 	 */
@@ -254,7 +253,6 @@ class Assets implements Service {
 		$partial_assets_prefix_mapping = [
 			'wp-block'   => 'wp-block-',
 			'wp-pattern' => 'wp-pattern-',
-			'template'   => '',
 		];
 
 		$supported_partial_assets = array_keys( $partial_assets_prefix_mapping );
@@ -283,7 +281,6 @@ class Assets implements Service {
 				// Build class name key
 				// ex: button -> wp-block-button
 				// ex: hidden-share -> wp-pattern-hidden-share
-				// ex: home -> home
 				$class_name = ( $partial_assets_prefix_mapping[ $asset_prefix ] ?? '' ) . str_replace( '/', '-', $asset_basename );
 
 				$this->partial_assets[ $asset_type ][ $class_name ] = [
@@ -381,26 +378,6 @@ class Assets implements Service {
 		}
 
 		return $block_content;
-	}
-
-	/**
-	 * Enqueue template assets based on the body class
-	 * ex: <body class="home"> will enqueue the home.css file and home.js file if they exist
-	 *
-	 * @return void
-	 */
-	public function enqueue_template_assets(): void {
-		$body_classes = get_body_class();
-
-		foreach ( $body_classes as $body_class ) {
-			if ( isset( $this->partial_assets['css'][ $body_class ] ) ) {
-				$this->assets_tools->enqueue_style( 'theme-' . $body_class );
-			}
-
-			if ( isset( $this->partial_assets['js'][ $body_class ] ) ) {
-				$this->assets_tools->enqueue_script( 'theme-' . $body_class );
-			}
-		}
 	}
 
 	/**
