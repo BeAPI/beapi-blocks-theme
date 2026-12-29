@@ -11,7 +11,7 @@ import deferInitialization from './deferInitialization';
 window.beapi = window.beapi || {};
 
 // ----
-// Expose classes and libraries for partial assets (wp-block, wp-pattern, template)
+// Expose classes and libraries for partial assets (wp-block, wp-pattern)
 // ----
 extend(true, window.beapi, {
 	classes: {
